@@ -1,0 +1,49 @@
+name: zentask
+description: A premium minimalist daily task manager with lock screen widget support.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # State Management
+  provider: ^6.1.1
+
+  # Local Database
+  sqflite: ^2.3.2
+  path: ^1.9.0
+
+  # Shared Preferences (for widget data sync)
+  shared_preferences: ^2.2.2
+
+  # UUID generation for task IDs
+  uuid: ^4.3.3
+
+  # Intl for date formatting
+  intl: ^0.19.0
+
+  # Platform channels for native lock screen
+  flutter_local_notifications: ^17.1.2
+
+  # Android home screen widget
+  home_widget: ^0.4.1
+
+  # Animations
+  flutter_animate: ^4.5.0
+
+  # Icons
+  cupertino_icons: ^1.0.6
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
