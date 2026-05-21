@@ -1,1 +1,43 @@
+name: Build Release APK
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
 
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      # Step 1: GitHub repository se code cloud machine par copy karein
+      - uses: actions/checkout@v4
+
+      # Step 2: Java (JDK 17) setup karein jo Android build ke liye zaroori hai
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      # Step 3: Flutter setup karein
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+
+      # Step 4: zentask folder mein jaakar packages install karein
+      - name: Install dependencies
+        run: |
+          cd zentask
+          flutter pub get
+
+      # Step 5: zentask folder mein jaakar release APK build karein
+      - name: Build APK
+        run: |
+          cd zentask
+          flutter build apk --release --no-tree-shake-icons
+
+      # Step 6: Bani hui APK file ko download ke liye artifacts mein upload karein
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ZenTask-APK
+          path: zentask/build/app/outputs/flutter-apk/app-release.apk
